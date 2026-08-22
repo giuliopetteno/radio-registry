@@ -48,7 +48,7 @@ API Documentation (Swagger UI) is available at:
 - Java 26
 - Spring Boot 4
 - Spring Security with JWT (refresh token rotation with reuse detection and cascading revocation for session security)
-- Hibernate / JPA
+- Hibernate / JPA with lazy association fetching, batch fetching, and specific response DTOs to address the N+1 query problem and unnecessary entity graph loading
 - PostgreSQL
 - Apache Kafka with Outbox Pattern for event-driven communication, with retry, failure classification, and dead-letter handling
 - Audit logging via custom AOP aspects (action-level) and Hibernate Envers (entity-level versioning)
