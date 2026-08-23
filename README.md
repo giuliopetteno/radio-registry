@@ -43,6 +43,73 @@ API Documentation (Swagger UI) is available at:
 - Full telemetry emission, designed for consumption by an external observability stack
 - API documentation
 
+## Architecture
+
+```mermaid
+flowchart LR
+  Client([Client])
+
+  subgraph registry["radio-registry"]
+    Security["Spring Security · JWT"]
+    Actuator[Spring Boot Actuator]
+    API[REST Controllers]
+    Service[Service Layer]
+
+    subgraph tx["Transaction"]
+      JPA["Hibernate / JPA"]
+      Outbox[Outbox Event]
+    end
+
+    subgraph auditing["Auditing"]
+      Envers[Hibernate Envers]
+      Auditable["@Auditable · AOP"]
+    end
+
+    Publisher["Kafka Publisher<br/>(scheduler)"]
+  end
+
+  DB[(PostgreSQL)]
+  Kafka[Apache Kafka]
+  Alloy[Alloy]
+
+  Client --> Security
+  Security --> API
+  API --> Service
+  Security --> Actuator
+
+  Publisher -. failure · dead letter .-> DB
+  Publisher -- reads --> DB
+  Publisher --> Kafka
+
+  Outbox --> DB
+
+  Service --> JPA
+  Service --> Outbox
+  Service -.-> Auditable
+  JPA -.-> Envers
+  JPA --> DB
+
+  auditing -.-> DB
+
+  registry -. OTLP .-> Alloy
+
+  style registry fill:#fff,stroke:#d0d7de
+  style tx fill:#fff,stroke:#d0d7de
+  style auditing fill:#fff,stroke:#d0d7de
+
+  classDef app fill:#f6f8fa,stroke:#d0d7de,color:#24292f
+  classDef persistence fill:#336791,stroke:#336791,color:#fff
+  classDef event fill:#79c0ff,stroke:#79c0ff,color:#0d1117
+  classDef grafana fill:#f9a825,stroke:#f9a825,color:#0d1117
+  classDef publisher fill:#6ec77a,stroke:#6ec77a,color:#0d1117
+
+  class Security,Actuator,API,Service,JPA,Outbox,Publisher,Auditable,Envers,Client app
+  class DB persistence
+  class Kafka event
+  class Publisher publisher
+  class Alloy grafana
+```
+
 ## Technology Stack
 
 - Java 26
