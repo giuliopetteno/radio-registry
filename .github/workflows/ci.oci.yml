@@ -68,8 +68,8 @@ jobs:
           push: true
           platforms: linux/arm64
           tags: |
-            $${{ steps.ocir_login.outputs.ocir_endpoint }}/${{ vars.OCIR_NAMESPACE }}/${{ env.OCIR_REPOSITORY }}:${{ github.sha }}
-            $${{ steps.ocir_login.outputs.ocir_endpoint }}/${{ vars.OCIR_NAMESPACE }}/${{ env.OCIR_REPOSITORY }}:latest
+            ${{ steps.ocir_login.outputs.ocir_endpoint }}/${{ vars.OCIR_NAMESPACE }}/${{ env.OCIR_REPOSITORY }}:${{ github.sha }}
+            ${{ steps.ocir_login.outputs.ocir_endpoint }}/${{ vars.OCIR_NAMESPACE }}/${{ env.OCIR_REPOSITORY }}:latest
 
       - name: Trigger radio-infra deploy
         run: |
