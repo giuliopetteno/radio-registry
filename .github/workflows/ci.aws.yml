@@ -1,10 +1,10 @@
-name: CI
+name: CI AWS
 
 on:
-  push:
-    branches: [master]
-  pull_request:
-    branches: [master]
+#  push:
+#    branches: [master]
+#  pull_request:
+#    branches: [master]
   workflow_dispatch:
     inputs:
       skip_tests:
